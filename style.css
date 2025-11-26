@@ -391,35 +391,237 @@ body {
     transform: scale(0.95);
 }
 
-/* Responsive Design */
+/* Responsive Design - Tablets */
 @media (max-width: 768px) {
+    body {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
     .game-title {
-        font-size: 36px;
+        font-size: 32px;
+        margin-bottom: 8px;
     }
 
     .subtitle {
-        font-size: 20px;
+        font-size: 18px;
+        margin-bottom: 25px;
     }
 
     .levels-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .level-card {
+        padding: 20px;
+    }
+
+    .level-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    .level-card h2 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .level-card p {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .stars {
+        font-size: 28px;
+        margin: 12px 0;
+    }
+
+    .play-btn {
+        padding: 12px 30px;
+        font-size: 18px;
     }
 
     .game-header {
         flex-direction: column;
         gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+
+    .game-header h2 {
+        font-size: 26px;
+    }
+
+    .game-stats {
+        gap: 20px;
+    }
+
+    .stat {
+        font-size: 18px;
+    }
+
+    .question-container {
+        padding: 25px 15px;
+        margin-bottom: 20px;
+        min-height: 150px;
     }
 
     .question-text {
-        font-size: 24px;
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    #clockSvg {
+        width: 160px;
+        height: 160px;
+    }
+
+    .answers-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
     }
 
     .answer-btn {
-        font-size: 20px;
-        padding: 20px;
+        font-size: 18px;
+        padding: 18px;
+    }
+
+    .quit-btn {
+        padding: 10px 25px;
+        font-size: 18px;
+    }
+
+    .results-content {
+        padding: 25px 15px;
+    }
+
+    .results-content h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
     }
 
     .results-stars {
-        font-size: 60px;
+        font-size: 56px;
+        margin: 20px 0;
+        letter-spacing: 15px;
+    }
+
+    .results-stats {
+        font-size: 22px;
+        margin: 20px 0;
+    }
+
+    .back-btn {
+        padding: 15px 40px;
+        font-size: 20px;
+    }
+}
+
+/* Responsive Design - Mobile Phones */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .game-title {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .level-card {
+        padding: 15px;
+    }
+
+    .level-icon {
+        font-size: 40px;
+    }
+
+    .level-card h2 {
+        font-size: 20px;
+    }
+
+    .level-card p {
+        font-size: 16px;
+    }
+
+    .stars {
+        font-size: 24px;
+        letter-spacing: 3px;
+    }
+
+    .play-btn {
+        padding: 10px 25px;
+        font-size: 16px;
+    }
+
+    .game-header h2 {
+        font-size: 22px;
+    }
+
+    .stat {
+        font-size: 16px;
+    }
+
+    .question-container {
+        padding: 20px 12px;
+        min-height: 120px;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    #clockSvg {
+        width: 140px;
+        height: 140px;
+    }
+
+    .answer-btn {
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    .quit-btn {
+        padding: 8px 20px;
+        font-size: 16px;
+    }
+
+    .results-content h2 {
+        font-size: 28px;
+    }
+
+    .results-stars {
+        font-size: 48px;
+        letter-spacing: 10px;
+    }
+
+    .results-stats {
+        font-size: 20px;
+    }
+
+    .results-stats p {
+        margin: 10px 0;
+    }
+
+    .back-btn {
+        padding: 12px 35px;
+        font-size: 18px;
     }
 }
