@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魔法森林探險 - 數學闖關遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Level Selection Map -->
+    <div id="levelMap" class="container">
+        <h1 class="game-title">🌲 魔法森林探險 🌲</h1>
+        <p class="subtitle">選擇你的冒險關卡！</p>
+
+        <div class="levels-grid">
+            <div class="level-card" data-level="1">
+                <div class="level-icon">🧙‍♂️</div>
+                <h2>數字魔法師</h2>
+                <p>兩位數加減法</p>
+                <div class="stars" id="stars-1">
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <button class="play-btn" onclick="startLevel(1)">開始挑戰</button>
+            </div>
+
+            <div class="level-card" data-level="2">
+                <div class="level-icon">🗺️</div>
+                <h2>故事迷宮</h2>
+                <p>應用題挑戰</p>
+                <div class="stars" id="stars-2">
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <button class="play-btn" onclick="startLevel(2)">開始挑戰</button>
+            </div>
+
+            <div class="level-card" data-level="3">
+                <div class="level-icon">⚔️</div>
+                <h2>乘法探險家</h2>
+                <p>九九乘法表</p>
+                <div class="stars" id="stars-3">
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <button class="play-btn" onclick="startLevel(3)">開始挑戰</button>
+            </div>
+
+            <div class="level-card" data-level="4">
+                <div class="level-icon">👹</div>
+                <h2>大小魔王戰</h2>
+                <p>數字比大小</p>
+                <div class="stars" id="stars-4">
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <button class="play-btn" onclick="startLevel(4)">開始挑戰</button>
+            </div>
+
+            <div class="level-card" data-level="5">
+                <div class="level-icon">💰</div>
+                <h2>錢幣大富翁</h2>
+                <p>認識錢幣與找錢</p>
+                <div class="stars" id="stars-5">
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <button class="play-btn" onclick="startLevel(5)">開始挑戰</button>
+            </div>
+
+            <div class="level-card" data-level="6">
+                <div class="level-icon">🕐</div>
+                <h2>時間魔法鐘</h2>
+                <p>認識時鐘</p>
+                <div class="stars" id="stars-6">
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <button class="play-btn" onclick="startLevel(6)">開始挑戰</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Play Area -->
+    <div id="gameArea" class="container hidden">
+        <div class="game-header">
+            <h2 id="levelTitle">關卡名稱</h2>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">題目：</span>
+                    <span id="questionNumber">1</span>/10
+                </div>
+                <div class="stat">
+                    <span class="stat-label">錯誤：</span>
+                    <span id="errorCount">0</span>/3
+                </div>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <div id="clockDisplay" class="clock-display hidden">
+                <svg id="clockSvg" width="200" height="200" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="90" fill="#fff" stroke="#333" stroke-width="3" />
+                    <!-- Clock numbers 1-12 -->
+                    <text x="100" y="30" text-anchor="middle" font-size="14" font-weight="bold">12</text>
+                    <text x="143" y="40" text-anchor="middle" font-size="14" font-weight="bold">1</text>
+                    <text x="173" y="65" text-anchor="middle" font-size="14" font-weight="bold">2</text>
+                    <text x="180" y="105" text-anchor="middle" font-size="14" font-weight="bold">3</text>
+                    <text x="173" y="145" text-anchor="middle" font-size="14" font-weight="bold">4</text>
+                    <text x="143" y="170" text-anchor="middle" font-size="14" font-weight="bold">5</text>
+                    <text x="100" y="180" text-anchor="middle" font-size="14" font-weight="bold">6</text>
+                    <text x="57" y="170" text-anchor="middle" font-size="14" font-weight="bold">7</text>
+                    <text x="27" y="145" text-anchor="middle" font-size="14" font-weight="bold">8</text>
+                    <text x="20" y="105" text-anchor="middle" font-size="14" font-weight="bold">9</text>
+                    <text x="27" y="65" text-anchor="middle" font-size="14" font-weight="bold">10</text>
+                    <text x="57" y="40" text-anchor="middle" font-size="14" font-weight="bold">11</text>
+                    <!-- Hour hand -->
+                    <line id="hourHand" x1="100" y1="100" x2="100" y2="60" stroke="#333" stroke-width="6"
+                        stroke-linecap="round" />
+                    <!-- Minute hand -->
+                    <line id="minuteHand" x1="100" y1="100" x2="100" y2="40" stroke="#666" stroke-width="4"
+                        stroke-linecap="round" />
+                    <!-- Center dot -->
+                    <circle cx="100" cy="100" r="5" fill="#333" />
+                </svg>
+            </div>
+
+            <p id="questionText" class="question-text">題目會顯示在這裡</p>
+        </div>
+
+        <div id="answersContainer" class="answers-container">
+            <!-- Answer buttons will be generated by JavaScript -->
+        </div>
+
+        <button id="quitBtn" class="quit-btn" onclick="quitLevel()">離開關卡</button>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="container hidden">
+        <div class="results-content">
+            <h2 id="resultsTitle">關卡完成！</h2>
+            <div class="results-stars" id="resultsStars">
+                <span class="star-big">☆</span>
+                <span class="star-big">☆</span>
+                <span class="star-big">☆</span>
+            </div>
+            <div class="results-stats">
+                <p id="resultsCorrect">答對：0 題</p>
+                <p id="resultsErrors">錯誤：0 次</p>
+            </div>
+            <button class="back-btn" onclick="backToMap()">返回地圖</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+# 依賴套件目錄
+node_modules/
+
+# 編輯器設定
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 作業系統檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日誌檔案
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 暫存檔案
+*.tmp
+*.temp
+.cache/
+
+# 建置輸出
+dist/
+build/
+*.min.js
+*.min.css
+
+# 環境變數
+.env
+.env.local
+.env.*.local
+
+# 測試覆蓋率
+coverage/
+.nyc_output/
+
+# 備份檔案
+*.bak
+*.backup
